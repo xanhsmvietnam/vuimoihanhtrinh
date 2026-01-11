@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xanh SM - Mát lòng, Êm lối, Vui mọi hành trình</title>
+    <link rel="icon" type="image/png" href="https://xanhsm.taxi/wp-content/uploads/2024/05/fav.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Marked for Markdown rendering in Chat -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.2/marked.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'xanh-primary': '#00B69B',
+                        'xanh-dark': '#008C75',
+                        'xanh-light': '#E0F7FA',
+                        'xanh-bg': '#F0FDFA',
+                        'dark-section': '#0F172A',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 10px 40px -10px rgba(0, 0, 0, 0.08)',
+                        'glow': '0 0 25px rgba(0, 182, 155, 0.5)',
+                        'float': '0 20px 40px -10px rgba(0, 182, 155, 0.3)',
+                        'logo-glow': '0 0 15px rgba(0, 182, 155, 0.15)',
+                        'creator-card': '0 20px 50px -10px rgba(139, 92, 246, 0.3)',
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'float-reverse': 'float-reverse 7s ease-in-out infinite',
+                        'shine': 'shine 2.5s infinite',
+                        'pan-map': 'panMap 20s linear infinite alternate',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'zoom-slow': 'zoom-slow 30s linear infinite alternate',
+                        'shimmer': 'shimmer 3s linear infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'float-reverse': {
+                            '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+                            '50%': { transform: 'translateY(15px) rotate(5deg)' },
+                        },
+                        shine: {
+                            '0%': { left: '-100%' },
+                            '20%': { left: '100%' },
+                            '100%': { left: '100%' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; border: 2px solid #f1f5f9; }
+        ::-webkit-scrollbar-thumb:hover { background: #00B69B; }
+        ::selection { background-color: #00B69B; color: #ffffff; }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #00B69B 0%, #008C75 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-shimmer {
+            background: linear-gradient(90deg, #8b5cf6, #ec4899, #8b5cf6);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            filter: blur(5px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+        
+        .btn-shine { position: relative; overflow: hidden; }
+        .btn-shine::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg); z-index: 1; animation: shine 3s infinite;
+        }
+
+        .pattern-grid {
+            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+
+        .typing-dot {
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        .prose p { margin-bottom: 0.5em; }
+        .prose ul { list-style-type: disc; padding-left: 1.2em; }
+        .prose strong { color: #008C75; font-weight: 600; }
+
+        details[open] .faq-icon { transform: rotate(180deg); }
+        .faq-icon { transition: transform 0.3s ease; }
+
+        /* Subtle Underline Hover Animation */
+        .footer-link {
+            position: relative;
+            display: inline-block;
+        }
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1.5px;
+            bottom: -2px;
+            left: 0;
+            background-color: #00B69B;
+            transition: width 0.3s ease;
+        }
+        .footer-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 antialiased overflow-x-hidden bg-slate-50 relative selection:bg-xanh-primary selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 h-24 flex items-center bg-white/95 backdrop-blur-xl border-b border-white/40 shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 w-full flex justify-between items-center h-full">
+            <!-- 1. Logo Cao Cấp -->
+            <a href="#about" class="relative flex items-center cursor-pointer group py-1 transition-all active:scale-95 shrink-0 overflow-visible">
+                <div class="absolute inset-0 bg-xanh-primary/5 blur-xl rounded-full scale-150 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative flex items-center justify-center bg-transparent rounded-xl px-1">
+                    <!-- [CẬP NHẬT] Tăng kích thước từ h-11 md:h-14 lên h-12 md:h-16 -->
+                    <img src="https://images.seeklogo.com/logo-png/62/1/xanh-sm-logo-png_seeklogo-624393.png" 
+                         alt="Xanh SM Logo" 
+                         class="h-12 md:h-16 w-auto object-contain mix-blend-multiply drop-shadow-[0_4px_6px_rgba(0,182,155,0.15)] group-hover:drop-shadow-[0_8px_15px_rgba(0,182,155,0.3)] group-hover:scale-[1.03] transition-all duration-500 ease-out">
+                </div>
+            </a>
+
+            <!-- 2. Desktop Menu -->
+            <div class="hidden xl:flex items-center space-x-6 font-bold text-xs uppercase tracking-widest text-slate-500">
+                <a href="#about" class="hover:text-xanh-primary transition-colors relative group py-2">Về Xanh SM<span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-xanh-primary transition-all duration-300 group-hover:w-full"></span></a>
+                <a href="#benefits" class="hover:text-xanh-primary transition-colors relative group py-2">TRẢI NGHIỆM<span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-xanh-primary transition-all duration-300 group-hover:w-full"></span></a>
+                <a href="#services" class="hover:text-xanh-primary transition-colors relative group py-2">DỊCH VỤ<span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-xanh-primary transition-all duration-300 group-hover:w-full"></span></a>
+                <a href="#faq" class="hover:text-xanh-primary transition-colors relative group py-2 normal-case">FAQs<span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-xanh-primary transition-all duration-300 group-hover:w-full"></span></a>
+                <a href="#careers" class="hover:text-xanh-primary transition-colors relative group py-2 normal-case">TUYỂN DỤNG<span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-xanh-primary transition-all duration-300 group-hover:w-full"></span></a>
+                <a href="#xanh-creator" class="hover:text-xanh-primary transition-colors relative group py-2 normal-case">XANH CREATOR<span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-xanh-primary transition-all duration-300 group-hover:w-full"></span></a>
+                <a href="#footer" class="hover:text-xanh-primary transition-colors relative group py-2">HỖ TRỢ<span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-xanh-primary transition-all duration-300 group-hover:w-full"></span></a>
+            </div>
+
+            <!-- 3. Right Side Elements -->
+            <div class="flex items-center gap-2 md:gap-4">
+                <!-- Hotline (Mobile: Call | Desktop: Copy) -->
+                <a href="tel:19002088" id="header-hotline-btn" class="flex items-center gap-2 text-xanh-primary font-bold px-3 py-2 md:px-5 md:py-2.5 rounded-full border border-xanh-primary/20 bg-white/50 backdrop-blur-sm hover:bg-xanh-light hover:border-xanh-primary transition-all duration-300 active:scale-95 focus:ring-2 focus:ring-xanh-primary/30 outline-none text-sm md:text-base shadow-sm">
+                    <i class="fa-solid fa-phone-volume animate-pulse"></i> 
+                    <span class="hidden sm:inline">1900 2088</span>
+                    <span class="sm:hidden text-xs">Hotline</span>
+                </a>
+                
+                <div class="relative group h-full hidden xl:flex items-center">
+                    <a href="#download-app" class="btn-shine bg-gradient-to-r from-xanh-primary to-teal-600 hover:to-teal-700 text-white px-7 py-2.5 rounded-full font-bold shadow-lg shadow-xanh-primary/30 flex items-center gap-2 transform hover:-translate-y-0.5 transition-all text-sm active:scale-95 focus:ring-4 focus:ring-xanh-primary/30 outline-none z-20 relative cursor-pointer no-underline">
+                        <i class="fa-solid fa-download"></i> Tải App
+                    </a>
+
+                    <div class="absolute top-full right-0 pt-4 w-auto min-w-[420px] opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 ease-out z-50">
+                        <div class="bg-white rounded-2xl shadow-2xl border border-slate-100 p-3 relative flex items-center gap-2">
+                            <div class="absolute -top-1.5 right-10 w-4 h-4 bg-white transform rotate-45 border-l border-t border-slate-100"></div>
+                            <a href="https://apps.apple.com/vn/app/xanh-sm-book-ev-rides/id6446425595" target="_blank" class="flex-1 flex items-center gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors group/item border border-transparent hover:border-slate-100 cursor-pointer">
+                                <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-800 group-hover/item:bg-black group-hover/item:text-white transition-colors shrink-0">
+                                    <i class="fa-brands fa-apple text-2xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] text-slate-400 font-bold uppercase tracking-wider leading-tight">Download on the</div>
+                                    <div class="text-sm font-bold text-slate-800 whitespace-nowrap">App Store</div>
+                                </div>
+                            </a>
+                            <div class="w-px h-12 bg-slate-100"></div>
+                            <a href="https://play.google.com/store/apps/details?id=com.gsm.customer&hl=vi&pli=1" target="_blank" class="flex-1 flex items-center gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors group/item border border-transparent hover:border-slate-100 cursor-pointer">
+                                <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-800 group-hover/item:bg-white group-hover/item:text-blue-600 group-hover/item:shadow-sm border border-transparent group-hover/item:border-slate-100 transition-all shrink-0">
+                                    <i class="fa-brands fa-google-play text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] text-slate-400 font-bold uppercase tracking-wider leading-tight">Get it on</div>
+                                    <div class="text-sm font-bold text-slate-800 whitespace-nowrap">Google Play</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="xl:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-slate-600 text-2xl p-2 hover:bg-slate-100 rounded-lg transition-colors active:scale-95 flex items-center justify-center"><i class="fa-solid fa-bars-staggered"></i></button>
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="absolute top-24 left-0 w-full bg-white/95 backdrop-blur-xl border-b border-slate-100 shadow-2xl hidden flex-col p-4 space-y-4 xl:hidden origin-top animate-fade-in-down h-[calc(100vh-6rem)] z-40 overflow-y-auto pb-20 transition-all">
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-4 hover:bg-slate-50 rounded-xl font-bold text-slate-700 border-b border-slate-100 active:bg-slate-100">Về Xanh SM</a>
+            <a href="#benefits" onclick="toggleMobileMenu()" class="block px-4 py-4 hover:bg-slate-50 rounded-xl font-bold text-slate-700 border-b border-slate-100 active:bg-slate-100">Trải nghiệm</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="block px-4 py-4 hover:bg-slate-50 rounded-xl font-bold text-slate-700 border-b border-slate-100 active:bg-slate-100">Dịch vụ</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="block px-4 py-4 hover:bg-slate-50 rounded-xl font-bold text-slate-700 border-b border-slate-100 active:bg-slate-100">FAQs</a>
+            
+            <!-- [ĐÃ SỬA] Đưa mục Tuyển dụng về giao diện chuẩn giống các mục khác -->
+            <a href="#careers" onclick="toggleMobileMenu()" class="block px-4 py-4 hover:bg-slate-50 rounded-xl font-bold text-slate-700 border-b border-slate-100 active:bg-slate-100">Tuyển dụng</a>
+            <a href="#xanh-creator" onclick="toggleMobileMenu()" class="block px-4 py-4 hover:bg-slate-50 rounded-xl font-bold text-slate-700 border-b border-slate-100 active:bg-slate-100">Xanh creator</a>
+            <a href="#footer" onclick="toggleMobileMenu()" class="block px-4 py-4 hover:bg-slate-50 rounded-xl font-bold text-slate-700 border-b border-slate-100 active:bg-slate-100">Hỗ trợ</a>
+            
+            <div class="pt-6 flex flex-col gap-4">
+                 <a href="#download-app" onclick="toggleMobileMenu()" class="w-full block text-center bg-gradient-to-r from-xanh-primary to-teal-600 text-white font-bold rounded-xl py-4 shadow-lg shadow-xanh-primary/30 active:scale-95 transition-transform">Tải App Ngay</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="relative pt-36 pb-24 overflow-hidden min-h-[90vh] flex items-center bg-white">
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="https://www.xanhsm.com/_next/image?url=https%3A%2F%2Fcdn.xanhsm.com%2F2024%2F10%2F1024f466-mock_home_banner_1_la-1024x576.webp&w=3840&q=75" 
+                 alt="Xanh SM Banner" 
+                 class="w-full h-full object-cover object-center animate-zoom-slow"
+            >
+            <div class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-white/20 hidden lg:block"></div>
+            <div class="absolute inset-0 bg-white/90 lg:hidden"></div>
+            <div class="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-white to-transparent"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 relative z-10 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="space-y-8 reveal active">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/80 backdrop-blur-md border border-teal-100 text-teal-700 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm hover:shadow-md transition-all cursor-default select-none">
+                        <span class="w-2.5 h-2.5 rounded-full bg-teal-500 animate-pulse"></span>
+                        Tiên phong di chuyển xanh
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 leading-[1.1] tracking-tight">
+                        MÁT LÒNG.<br>
+                        ÊM LỐI.<br>
+                        <span class="text-gradient">VUI MỌI HÀNH TRÌNH.</span>
+                    </h1>
+                    
+                    <p class="text-lg text-slate-600 font-medium leading-relaxed max-w-lg">
+                        Cùng Xanh SM trải nghiệm dịch vụ taxi thuần điện 5 sao đầu tiên tại Việt Nam: Không mùi xăng, không tiếng ồn, thân thiện môi trường và tận tâm trên từng cây số.
+                    </p>
+                    
+                    <div class="flex flex-col gap-8 pt-8">
+                        <div class="flex items-center gap-6 md:gap-8 border-t border-slate-200/60 pt-8 max-w-md">
+                            <div class="flex items-center gap-3 group cursor-default">
+                                <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl shadow-sm group-hover:scale-110 transition-transform"><i class="fa-solid fa-leaf"></i></div>
+                                <div class="text-xs font-bold text-slate-500 uppercase tracking-wider leading-tight group-hover:text-teal-600 transition-colors">100%<br>Thuần điện</div>
+                            </div>
+                            <div class="w-px h-8 bg-slate-200"></div>
+                            <div class="flex items-center gap-3 group cursor-default">
+                                <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shadow-sm group-hover:scale-110 transition-transform"><i class="fa-solid fa-wind"></i></div>
+                                <div class="text-xs font-bold text-slate-500 uppercase tracking-wider leading-tight group-hover:text-blue-600 transition-colors">Không<br>mùi xăng</div>
+                            </div>
+                            <div class="w-px h-8 bg-slate-200"></div>
+                            <div class="flex items-center gap-3 group cursor-default">
+                                <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center text-xl shadow-sm group-hover:scale-110 transition-transform"><i class="fa-solid fa-star"></i></div>
+                                <div class="text-xs font-bold text-slate-500 uppercase tracking-wider leading-tight group-hover:text-orange-600 transition-colors">Dịch vụ<br>5 sao</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative reveal reveal-delay-200 lg:h-[600px] flex items-center justify-center">
+                    <div class="bg-white/80 backdrop-blur-xl rounded-[2.5rem] shadow-2xl p-6 relative z-10 border border-white/50 max-w-md w-full mx-auto animate-float ring-1 ring-white/60">
+                        <div class="flex justify-between items-center mb-6 px-2">
+                             <div>
+                                 <h3 class="font-bold text-lg text-slate-800">Đặt xe ngay</h3>
+                                 <p class="text-xs text-slate-400 font-medium">Tài xế luôn sẵn sàng gần bạn</p>
+                             </div>
+                             <div id="reset-map-btn" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 shadow-inner hover:bg-xanh-light transition-colors group cursor-pointer" title="Làm mới bản đồ">
+                                 <i class="fa-solid fa-rotate-right group-hover:rotate-180 transition-transform duration-500"></i>
+                             </div>
+                        </div>
+
+                        <div class="h-64 bg-slate-100 rounded-3xl mb-5 relative overflow-hidden group shadow-inner border border-slate-200/50">
+                            <iframe 
+                                id="google-map-frame"
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                loading="lazy" 
+                                allowfullscreen 
+                                referrerpolicy="no-referrer-when-downgrade"
+                                src="https://maps.google.com/maps?q=Hanoi&t=&z=13&ie=UTF8&iwloc=&output=embed">
+                            </iframe>
+                            <div id="map-loading" class="absolute inset-0 bg-white/80 backdrop-blur-sm z-20 flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+                                <i class="fa-solid fa-circle-notch fa-spin text-3xl text-xanh-primary mb-2"></i>
+                                <span class="text-xs font-bold text-slate-500">Đang tìm đường...</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 mb-5">
+                            <div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-100 transition-all hover:border-xanh-primary/40 hover:shadow-md group focus-within:border-xanh-primary/60 focus-within:shadow-lg focus-within:shadow-xanh-primary/10">
+                                <div class="w-3 h-3 rounded-full bg-blue-500 ring-4 ring-blue-100"></div>
+                                <div class="flex-1">
+                                    <div class="text-[10px] text-slate-400 uppercase font-bold tracking-wider mb-1">Điểm đón</div>
+                                    <input 
+                                        type="text" 
+                                        id="pickup-input" 
+                                        class="w-full text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none bg-transparent border-b-2 border-transparent focus:border-blue-100 transition-all" 
+                                        placeholder="Nhập điểm đón (VD: Hồ Gươm)" 
+                                        value="Hà Nội"
+                                    >
+                                </div>
+                                <i class="fa-solid fa-location-crosshairs text-slate-300 hover:text-blue-500 cursor-pointer transition-colors" title="Vị trí hiện tại"></i>
+                            </div>
+
+                            <div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-100 transition-all hover:border-red-400/40 hover:shadow-md group focus-within:border-red-400/60 focus-within:shadow-lg focus-within:shadow-red-400/10">
+                                <div class="w-3 h-3 rounded-full bg-red-500 ring-4 ring-red-100"></div>
+                                <div class="flex-1">
+                                    <div class="text-[10px] text-slate-400 uppercase font-bold tracking-wider mb-1">Điểm đến</div>
+                                    <input 
+                                        type="text" 
+                                        id="dropoff-input" 
+                                        class="w-full text-sm font-bold text-slate-800 placeholder:text-slate-300 outline-none bg-transparent border-b-2 border-transparent focus:border-red-100 transition-all" 
+                                        placeholder="Bạn muốn đi đâu? (VD: Sân bay Nội Bài)"
+                                    >
+                                </div>
+                                <i class="fa-solid fa-map text-slate-300 hover:text-red-500 cursor-pointer transition-colors"></i>
+                            </div>
+                        </div>
+
+                        <button id="booking-btn" class="btn-shine w-full bg-slate-900 text-white font-bold py-4 rounded-2xl hover:bg-slate-800 transition-all shadow-xl hover:shadow-2xl flex items-center justify-center gap-3 group active:scale-95">
+                            <span>Đặt Xe Ngay</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-teal-400/20 rounded-full blur-2xl animate-pulse"></div>
+                    <div class="absolute bottom-10 -left-10 w-32 h-32 bg-purple-400/20 rounded-full blur-2xl animate-pulse animation-delay-1000"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="text-xanh-primary font-bold text-xs tracking-widest uppercase bg-xanh-light px-4 py-1.5 rounded-full">Tại sao chọn chúng tôi?</span>
+                <h2 class="text-4xl font-black text-slate-900 mt-6 tracking-tight">Trải nghiệm Vượt Trội</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-8 rounded-[2rem] bg-slate-50 border border-slate-100 hover:bg-teal-50/50 transition-colors hover-card group reveal">
+                    <div class="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-3xl text-teal-500 mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4">Mát Lòng</h3>
+                    <p class="text-slate-500 leading-relaxed">Đội ngũ tài xế chuyên nghiệp, được đào tạo bài bản với tiêu chuẩn 5 sao. Tận tâm, thân thiện và luôn sẵn sàng hỗ trợ khách hàng.</p>
+                </div>
+                <div class="p-8 rounded-[2rem] bg-slate-50 border border-slate-100 hover:bg-blue-50/50 transition-colors hover-card group reveal reveal-delay-100">
+                    <div class="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-3xl text-blue-500 mb-6 group-hover:scale-110 group-hover:-rotate-6 transition-transform"><i class="fa-solid fa-leaf"></i></div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4">Êm Lối</h3>
+                    <p class="text-slate-500 leading-relaxed">100% xe điện VinFast vận hành êm ái, không tiếng ồn động cơ, không mùi xăng xe. Mang lại không gian thư thái tuyệt đối.</p>
+                </div>
+                <div class="p-8 rounded-[2rem] bg-slate-50 border border-slate-100 hover:bg-purple-50/50 transition-colors hover-card group reveal reveal-delay-200">
+                    <div class="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-3xl text-purple-500 mb-6 group-hover:scale-110 group-hover:rotate-12 transition-transform"><i class="fa-solid fa-face-smile-beam"></i></div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4">Vui Mọi Hành Trình</h3>
+                    <p class="text-slate-500 leading-relaxed">Trải nghiệm công nghệ thông minh, tiện ích giải trí đa dạng và vô vàn ưu đãi hấp dẫn mỗi ngày trên ứng dụng Xanh SM.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-gradient-to-b from-white to-[#F0FDFA] overflow-hidden relative">
+        <div class="absolute inset-0 pattern-grid opacity-30 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-12 reveal">
+                <span class="text-xanh-primary font-bold text-xs tracking-widest uppercase bg-xanh-light px-4 py-1.5 rounded-full border border-xanh-primary/10">Hệ sinh thái xanh</span>
+                <h2 class="text-4xl font-black text-slate-900 mt-6 tracking-tight">Dịch Vụ Đẳng Cấp 5 Sao</h2>
+                <p class="text-slate-500 mt-4 max-w-2xl mx-auto text-lg">Hệ sinh thái dịch vụ đa dạng đáp ứng mọi nhu cầu di chuyển của Người dùng và Doanh nghiệp.</p>
+            </div>
+
+            <div class="flex justify-center mb-12 reveal reveal-delay-100">
+                <div class="bg-white p-1.5 rounded-full border border-slate-200 shadow-sm flex relative">
+                    <div id="tab-bg" class="absolute top-1.5 bottom-1.5 left-1.5 w-[160px] bg-xanh-primary rounded-full transition-all duration-300 ease-in-out z-0"></div>
+                    <button onclick="switchServiceTab('consumer')" id="btn-consumer" class="relative z-10 w-[160px] py-3 rounded-full text-sm font-bold text-white transition-colors duration-300"><i class="fa-solid fa-user mr-2"></i>Người dùng</button>
+                    <button onclick="switchServiceTab('business')" id="btn-business" class="relative z-10 w-[160px] py-3 rounded-full text-sm font-bold text-slate-500 hover:text-xanh-primary transition-colors duration-300"><i class="fa-solid fa-building mr-2"></i>Doanh nghiệp</button>
+                </div>
+            </div>
+
+            <div id="tab-consumer-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 transition-all duration-500 opacity-100 translate-y-0">
+                <a href="https://www.xanhsm.com/xanhsm-car" target="_blank" class="bg-white rounded-[2rem] overflow-hidden shadow-card hover-card group border border-slate-100 reveal cursor-pointer block">
+                    <div class="h-64 bg-gradient-to-br from-teal-50 to-white flex items-center justify-center relative overflow-hidden group-hover:from-teal-100/50 transition-colors duration-500">
+                        <i class="fa-solid fa-car text-[10rem] text-teal-500/10 absolute -right-10 -bottom-10 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500"></i>
+                        <img src="https://cdn.tienphong.vn/images/a6bf4f60924201126af6849ca45a3980893f08f32db84a04069f4b999a7d963bd143e7ff5ae7437627c6ffb4febe4d837ddd61d49997671f1fa2d9dcae4593ee/gsm-da-nang-2-7487.jpg" alt="Taxi" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-8 relative -mt-12">
+                        <div class="w-16 h-16 bg-white rounded-2xl shadow-lg flex items-center justify-center text-3xl text-xanh-primary mb-4 border border-slate-50">
+                            <i class="fa-solid fa-taxi"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3 group-hover:text-xanh-primary transition-colors">Xanh SM Taxi</h3>
+                        <p class="text-slate-500 text-sm mb-6 min-h-[40px] leading-relaxed">Dịch vụ taxi tiêu chuẩn 100% thuần điện. Không mùi, không tiếng ồn, chất lượng dịch vụ 5 sao với giá cước tối ưu.</p>
+                        <span class="text-xanh-primary font-bold text-sm flex items-center gap-2 group-hover:gap-4 transition-all">Xem chi tiết <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <a href="https://www.xanhsm.com/xanhsm-premium" target="_blank" class="bg-slate-900 rounded-[2rem] overflow-hidden shadow-card hover-card group border border-slate-800 text-white reveal reveal-delay-100 cursor-pointer block">
+                    <div class="h-64 bg-gradient-to-br from-slate-800 to-black flex items-center justify-center relative overflow-hidden">
+                        <i class="fa-solid fa-crown text-[10rem] text-yellow-500/10 absolute -right-10 -bottom-10 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 z-0"></i>
+                        <img src="https://www.xanhsm.com/_next/image?url=https%3A%2F%2Fcdn.xanhsm.com%2F2025%2F02%2Fc732be73-vf-e34-_xanh-premium_dsc01710_1600x896-min.jpg&w=3840&q=75" alt="Luxury" class="w-full h-full object-cover opacity-90 group-hover:scale-110 transition-transform duration-700 z-10">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent z-20"></div>
+                        <span class="absolute top-6 right-6 bg-yellow-500 text-black text-xs font-bold px-3 py-1.5 rounded-full shadow-lg shadow-yellow-500/20 z-30">PREMIUM</span>
+                    </div>
+                    <div class="p-8 relative -mt-12 z-30">
+                        <div class="w-16 h-16 bg-slate-800 rounded-2xl shadow-lg flex items-center justify-center text-3xl text-yellow-500 mb-4 border border-slate-700">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-yellow-400 transition-colors">Xanh SM Premium</h3>
+                        <p class="text-slate-400 text-sm mb-6 min-h-[40px] leading-relaxed">Dịch vụ Xanh SM Premium hiện sử dụng xe VinFast VF e34 và sắp tới là Nerio Green, mang đến trải nghiệm sang trọng, tiện nghi. Bên cạnh dàn xe mới, chất lượng phục vụ cũng được nâng cấp chuyên nghiệp, khẳng định vị thế thương hiệu.</p>
+                        <span class="text-yellow-500 font-bold text-sm flex items-center gap-2 group-hover:gap-4 transition-all">Xem chi tiết <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <a href="https://www.xanhsm.com/xanhsm-bike" target="_blank" class="bg-white rounded-[2rem] overflow-hidden shadow-card hover-card group border border-slate-100 reveal reveal-delay-200 cursor-pointer block">
+                    <div class="h-64 bg-gradient-to-br from-blue-50 to-white flex items-center justify-center relative overflow-hidden group-hover:from-blue-100/50 transition-colors duration-500">
+                        <i class="fa-solid fa-motorcycle text-[10rem] text-blue-500/10 absolute -right-10 -bottom-10 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500"></i>
+                        <img src="https://static.vietone.vn/vone-media/23/8/15/62b582dc-dsc09260-edit-9750_64daeb8af3539.jpg?w=1024&encoder=wic&subsampling=444" alt="Bike" class="w-full h-full object-cover relative z-10 group-hover:scale-110 drop-shadow-lg transition-transform duration-500">
+                    </div>
+                    <div class="p-8 relative -mt-12">
+                        <div class="w-16 h-16 bg-white rounded-2xl shadow-lg flex items-center justify-center text-3xl text-blue-600 mb-4 border border-slate-50">
+                            <i class="fa-solid fa-motorcycle"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3 group-hover:text-blue-600 transition-colors">Xanh SM Bike</h3>
+                        <p class="text-slate-500 text-sm mb-6 min-h-[40px] leading-relaxed">Dịch vụ xe máy điện tiên phong. Di chuyển linh hoạt, êm ái, thân thiện môi trường với đội ngũ tài xế chuẩn mực.</p>
+                        <span class="text-blue-600 font-bold text-sm flex items-center gap-2 group-hover:gap-4 transition-all">Xem chi tiết <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <a href="https://www.xanhsm.com/xanh-express" target="_blank" class="bg-white rounded-[2rem] overflow-hidden shadow-card hover-card group border border-slate-100 reveal cursor-pointer block">
+                    <div class="h-64 bg-gradient-to-br from-orange-50 to-white flex items-center justify-center relative overflow-hidden group-hover:from-orange-100/50 transition-colors duration-500">
+                        <i class="fa-solid fa-box text-[10rem] text-orange-500/10 absolute -right-10 -bottom-10 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500"></i>
+                        <img src="https://cafefcdn.com/zoom/600_315/203337114487263232/2023/12/2/avatar1701497727066-1701497727401739822727.jpg" alt="Express" class="w-full h-full object-cover relative z-10 group-hover:scale-110 drop-shadow-lg transition-transform duration-500">
+                    </div>
+                    <div class="p-8 relative -mt-12">
+                        <div class="w-16 h-16 bg-white rounded-2xl shadow-lg flex items-center justify-center text-3xl text-orange-500 mb-4 border border-slate-50">
+                            <i class="fa-solid fa-cube"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3 group-hover:text-orange-500 transition-colors">Xanh SM Express</h3>
+                        <p class="text-slate-500 text-sm mb-6 min-h-[40px] leading-relaxed">Dịch vụ giao hàng siêu tốc qua ứng dụng. Cam kết an toàn, nhanh chóng, quy trình chuyên nghiệp và tin cậy.</p>
+                        <span class="text-orange-500 font-bold text-sm flex items-center gap-2 group-hover:gap-4 transition-all">Xem chi tiết <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+            </div>
+
+            <div id="tab-business-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 hidden opacity-0 translate-y-4 transition-all duration-500">
+                <a href="https://www.xanhsm.com/business-transport" target="_blank" class="bg-white rounded-[2rem] overflow-hidden shadow-card hover-card group border border-slate-100 cursor-pointer block">
+                    <div class="h-64 bg-gradient-to-br from-indigo-50 to-white flex items-center justify-center relative overflow-hidden group-hover:from-indigo-100/50 transition-colors duration-500">
+                        <i class="fa-solid fa-building text-[10rem] text-indigo-500/10 absolute -right-10 -bottom-10 group-hover:scale-110 group-hover:-rotate-6 transition-all duration-500"></i>
+                        <img src="https://cdn.xanhsm.com/2025/01/f3b8a643-dich-vu-dua-don-chuan-5-sao-9.jpg" alt="Business" class="w-full h-full object-cover relative z-10 group-hover:scale-110 drop-shadow-lg transition-transform duration-500">
+                    </div>
+                    <div class="p-8 relative -mt-12">
+                        <div class="w-16 h-16 bg-white rounded-2xl shadow-lg flex items-center justify-center text-3xl text-indigo-600 mb-4 border border-slate-50">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors">Xanh Business</h3>
+                        <p class="text-slate-500 text-sm mb-6 min-h-[40px] leading-relaxed">Giải pháp di chuyển trọn gói cho doanh nghiệp. Quản lý hành trình minh bạch, tối ưu chi phí vận hành và nâng tầm hình ảnh thương hiệu.</p>
+                        <span class="text-indigo-600 font-bold text-sm flex items-center gap-2 group-hover:gap-4 transition-all">Đăng ký ngay <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <a href="https://www.xanhsm.com/business-payment" target="_blank" class="bg-white rounded-[2rem] overflow-hidden shadow-card hover-card group border border-slate-100 cursor-pointer block">
+                    <div class="h-64 bg-gradient-to-br from-pink-50 to-white flex items-center justify-center relative overflow-hidden group-hover:from-pink-100/50 transition-colors duration-500">
+                        <i class="fa-solid fa-credit-card text-[10rem] text-pink-500/10 absolute -right-10 -bottom-10 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500"></i>
+                        <img src="https://cdn.xanhsm.com/2024/02/32f0c628-kv-xanh-rentals-1920-x-1080.jpg" alt="Card" class="w-full h-full object-cover relative z-10 group-hover:scale-110 drop-shadow-lg transition-transform duration-500">
+                    </div>
+                    <div class="p-8 relative -mt-12">
+                        <div class="w-16 h-16 bg-white rounded-2xl shadow-lg flex items-center justify-center text-3xl text-pink-500 mb-4 border border-slate-50">
+                            <i class="fa-solid fa-gift"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3 group-hover:text-pink-500 transition-colors">Thẻ Doanh Nghiệp</h3>
+                        <p class="text-slate-500 text-sm mb-6 min-h-[40px] leading-relaxed">Giải pháp quà tặng tinh tế và thanh toán linh hoạt cho đối tác, nhân viên. Quản lý hạn mức dễ dàng, sử dụng tiện lợi trên ứng dụng.</p>
+                        <span class="text-pink-500 font-bold text-sm flex items-center gap-2 group-hover:gap-4 transition-all">Tìm hiểu thêm <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners / Stats Section -->
+    <section id="partners" class="py-24 bg-white relative pattern-grid overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-white/90"></div>
+        <div class="max-w-7xl mx-auto px-4 text-center relative z-10">
+            <span class="text-xanh-primary font-extrabold text-xs tracking-[0.2em] uppercase mb-4 block reveal">Dấu ấn hành trình</span>
+            <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-6 reveal reveal-delay-100">VÌ TƯƠNG LAI <span class="text-gradient">XANH</span></h2>
+            <p class="text-slate-500 max-w-2xl mx-auto mb-20 font-medium leading-relaxed reveal reveal-delay-200 text-lg">
+                Cam kết mạnh mẽ trong việc giảm thiểu phát thải và kiến tạo hệ sinh thái giao thông bền vững.
+            </p>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+                <div class="reveal reveal-delay-100 group hover:-translate-y-2 transition-transform duration-500">
+                    <div class="w-20 h-20 bg-teal-50 text-teal-600 rounded-[2rem] flex items-center justify-center text-3xl mb-6 mx-auto group-hover:scale-110 group-hover:bg-teal-500 group-hover:text-white transition-all duration-300 shadow-sm group-hover:shadow-glow"><i class="fa-solid fa-users"></i></div>
+                    <div class="text-5xl font-black text-slate-800 mb-2">
+                        <span class="counter" data-target="50">0</span>Tr+
+                    </div>
+                    <div class="text-sm font-bold text-slate-400 uppercase tracking-widest">Lượt khách hàng</div>
+                </div>
+                 <div class="reveal reveal-delay-200 group hover:-translate-y-2 transition-transform duration-500">
+                    <div class="w-20 h-20 bg-green-50 text-green-600 rounded-[2rem] flex items-center justify-center text-3xl mb-6 mx-auto group-hover:scale-110 group-hover:bg-green-500 group-hover:text-white transition-all duration-300 shadow-sm group-hover:shadow-glow"><i class="fa-solid fa-route"></i></div>
+                    <div class="text-5xl font-black text-slate-800 mb-2">
+                        <span class="counter" data-target="300">0</span>Tr+
+                    </div>
+                    <div class="text-sm font-bold text-slate-400 uppercase tracking-widest">Km Xanh di chuyển</div>
+                </div>
+                <div class="reveal reveal-delay-200 group hover:-translate-y-2 transition-transform duration-500">
+                    <div class="w-20 h-20 bg-orange-50 text-orange-600 rounded-[2rem] flex items-center justify-center text-3xl mb-6 mx-auto group-hover:scale-110 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300 shadow-sm group-hover:shadow-glow"><i class="fa-solid fa-leaf"></i></div>
+                    <div class="text-5xl font-black text-slate-800 mb-2">
+                        <span class="counter" data-target="50">0</span>K+
+                    </div>
+                    <div class="text-sm font-bold text-slate-400 uppercase tracking-widest">Tấn CO2 giảm thiểu</div>
+                </div>
+                <div class="reveal reveal-delay-300 group hover:-translate-y-2 transition-transform duration-500">
+                    <div class="w-20 h-20 bg-red-50 text-red-600 rounded-[2rem] flex items-center justify-center text-3xl mb-6 mx-auto group-hover:scale-110 group-hover:bg-red-500 group-hover:text-white transition-all duration-300 shadow-sm group-hover:shadow-glow"><i class="fa-solid fa-heart"></i></div>
+                    <div class="text-5xl font-black text-slate-800 mb-2">
+                        <span class="counter" data-target="100">0</span>%
+                    </div>
+                    <div class="text-sm font-bold text-slate-400 uppercase tracking-widest">Thuần điện</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQs Section -->
+    <section id="faq" class="py-24 bg-slate-50 relative">
+        <div class="max-w-4xl mx-auto px-4">
+             <div class="text-center mb-16 reveal">
+                <span class="text-xanh-primary font-bold text-xs tracking-widest bg-xanh-light px-4 py-1.5 rounded-full border border-xanh-primary/10">FAQs</span>
+                <h2 class="text-4xl font-black text-slate-900 mt-6 tracking-tight">Câu Hỏi Thường Gặp</h2>
+            </div>
+            
+            <div class="space-y-4">
+                <details class="faq-item group bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow cursor-pointer reveal">
+                    <summary class="flex items-center justify-between p-6 font-bold text-slate-800 list-none select-none">
+                        <span>Làm thế nào để đặt xe Xanh SM?</span>
+                        <span class="faq-icon w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-xanh-primary transition-all duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-500 leading-relaxed border-t border-slate-50 mt-2 pt-4">
+                        Bạn có thể đặt xe dễ dàng qua 3 cách: Tải ứng dụng Xanh SM, gọi tổng đài 1900 2088 hoặc vẫy xe trực tiếp trên đường.
+                    </div>
+                </details>
+                <details class="faq-item group bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow cursor-pointer reveal reveal-delay-100">
+                    <summary class="flex items-center justify-between p-6 font-bold text-slate-800 list-none select-none">
+                        <span>Giá cước Xanh SM được tính như thế nào?</span>
+                        <span class="faq-icon w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-xanh-primary transition-all duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-500 leading-relaxed border-t border-slate-50 mt-2 pt-4">
+                        Giá cước được niêm yết công khai trên app. Tùy thuộc vào loại hình dịch vụ (GreenCar/Premium), quãng đường và thời điểm đặt xe mà giá sẽ có sự điều chỉnh linh hoạt.
+                    </div>
+                </details>
+                <details class="faq-item group bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow cursor-pointer reveal reveal-delay-300">
+                    <summary class="flex items-center justify-between p-6 font-bold text-slate-800 list-none select-none">
+                        <span>Xanh SM có những phương thức thanh toán nào?</span>
+                        <span class="faq-icon w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-xanh-primary transition-all duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-500 leading-relaxed border-t border-slate-50 mt-2 pt-4">
+                        Hỗ trợ Tiền mặt, Thẻ tín dụng, Thẻ ATM nội địa và các Ví điện tử phổ biến (MoMo, ZaloPay).
+                    </div>
+                </details>
+                <details class="faq-item group bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow cursor-pointer reveal reveal-delay-300">
+                    <summary class="flex items-center justify-between p-6 font-bold text-slate-800 list-none select-none">
+                        <span>Tôi có thể đặt lịch hẹn xe trước được không?</span>
+                        <span class="faq-icon w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-xanh-primary transition-all duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-500 leading-relaxed border-t border-slate-50 mt-2 pt-4">
+                        Hoàn toàn được. Thông qua ứng dụng Xanh SM, bạn có thể sử dụng tính năng "Đặt lịch trước" cho các chuyến đi quan trọng như ra sân bay, đi họp hoặc sự kiện. Hệ thống sẽ đảm bảo có tài xế đón bạn đúng giờ, giúp bạn chủ động hoàn toàn trong mọi lịch trình.
+                    </div>
+                </details>
+                <details class="faq-item group bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow cursor-pointer reveal reveal-delay-300">
+                    <summary class="flex items-center justify-between p-6 font-bold text-slate-800 list-none select-none">
+                        <span>Nếu tôi quên đồ trên xe thì phải làm thế nào?</span>
+                        <span class="faq-icon w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-xanh-primary transition-all duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-500 leading-relaxed border-t border-slate-50 mt-2 pt-4">
+                        Bạn đừng quá lo lắng! Trong trường hợp thất lạc hành lý, bạn có thể:
+
+Sử dụng tính năng "Gọi tài xế" trực tiếp trên ứng dụng (nếu chuyến đi vừa kết thúc).
+
+Liên hệ ngay với bộ phận Chăm sóc khách hàng qua hotline 1900 2088 để được hỗ trợ định vị xe và liên hệ với tài xế nhanh nhất.
+                    </div>
+                </details>
+                <details class="faq-item group bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow cursor-pointer reveal reveal-delay-300">
+                    <summary class="flex items-center justify-between p-6 font-bold text-slate-800 list-none select-none">
+                        <span>Xanh SM có xuất hóa đơn đỏ (VAT) cho chuyến đi không?</span>
+                        <span class="faq-icon w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-xanh-primary transition-all duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-500 leading-relaxed border-t border-slate-50 mt-2 pt-4">
+                        Có. Xanh SM hỗ trợ xuất hóa đơn điện tử cho mọi chuyến đi.
+
+Với khách hàng cá nhân: Bạn có thể đăng ký nhận hóa đơn ngay trên ứng dụng sau khi kết thúc chuyến đi.
+
+Với khách hàng doanh nghiệp: Chúng tôi có giải pháp Xanh SM for Business giúp quản lý chi phí đi lại của nhân viên tập trung và xuất hóa đơn tổng hàng tháng rất tiện lợi.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recruitment Section -->
+    <section id="careers" class="py-24 bg-gradient-to-br from-[#E0F7FA] to-[#CCFBF1] relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="bg-white rounded-[3rem] p-8 md:p-16 shadow-2xl border border-teal-100 flex flex-col lg:flex-row items-center gap-12 lg:gap-20 text-center lg:text-left relative overflow-hidden group reveal hover:shadow-glow transition-shadow duration-500">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-xanh-light to-teal-100 rounded-full blur-[80px] -mr-20 -mt-20 opacity-60 animate-pulse-slow"></div>
+                <div class="flex-1 relative z-10 space-y-6">
+                    <span class="text-xanh-primary font-bold text-sm tracking-[0.2em] uppercase block">Cơ hội nghề nghiệp</span>
+                    <h2 class="text-4xl md:text-5xl font-black text-slate-900 leading-[1.15]">ĐĂNG KÝ GIA NHẬP <br> <span class="text-gradient">Cộng đồng tài xế Xanh SM</span></h2>
+                    <p class="text-slate-600 text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">Chúng tôi xin chào đón các tài xế gia nhập cộng đồng đối tác Tài xế Xanh SM để lan tỏa lối sống xanh đến với cộng đồng.</p>
+                    <a href="https://tuyentaixe.xanhsm.com/taxi" target="_blank" class="btn-shine inline-flex items-center gap-3 bg-xanh-primary text-white px-10 py-4 rounded-full font-bold text-lg shadow-lg shadow-xanh-primary/30 hover:bg-teal-600 transition-all hover:-translate-y-1 active:scale-95 group/btn mt-4">Ứng tuyển ngay <i class="fa-solid fa-arrow-right group-hover/btn:translate-x-1 transition-transform"></i></a>
+                </div>
+                <div class="flex-1 flex justify-center w-full lg:w-auto relative">
+                     <div class="relative w-full max-w-md aspect-square lg:aspect-[4/3] bg-gradient-to-br from-slate-50 to-white rounded-3xl border border-slate-100 shadow-xl p-8 flex flex-col justify-between group-hover:scale-[1.02] transition-transform duration-500">
+                        <div class="flex justify-between items-start">
+                            <div class="w-16 h-16 bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center text-3xl shadow-inner"><i class="fa-solid fa-id-card"></i></div>
+                            <span class="bg-teal-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg shadow-teal-500/30 animate-pulse">HOT JOB</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="h-3 bg-slate-100 rounded-full w-full"></div>
+                            <div class="h-3 bg-slate-100 rounded-full w-3/4"></div>
+                        </div>
+                        <div class="flex items-center gap-4 pt-6 border-t border-slate-100">
+                             <div class="flex -space-x-3">
+                                 <img src="https://cdn.vietnammoi.vn/stores/news_dataimages/trangctm/082018/29/13/nguoi-viet-o-han-quoc-kho-xu-khi-ung-ho-doi-nha-17-.8487.jpg" alt="Driver" class="w-12 h-12 rounded-full border-4 border-white shadow-sm object-cover hover:z-10 hover:scale-110 transition-transform">
+                                 <img src="https://i.vietgiaitri.com/2020/3/9/nguoi-viet-o-chau-au-ke-chuyen-chong-dich-covid19-384-4741131.jpg" alt="Driver" class="w-12 h-12 rounded-full border-4 border-white shadow-sm object-cover hover:z-10 hover:scale-110 transition-transform">
+                             </div>
+                             <div class="text-xs text-slate-500 font-bold leading-tight">Gia nhập cùng<br><span class="text-teal-600 text-sm">5000+ Tài xế</span></div>
+                        </div>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Xanh Creator Section -->
+    <section id="xanh-creator" class="py-32 bg-gradient-to-b from-white to-purple-50/30 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+            <div class="absolute top-1/4 -left-20 w-[600px] h-[600px] bg-purple-200/40 rounded-full blur-[100px] animate-blob"></div>
+            <div class="absolute bottom-1/4 -right-20 w-[500px] h-[500px] bg-pink-200/30 rounded-full blur-[100px] animate-blob animation-delay-2000"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-20">
+                <div class="flex-1 text-center lg:text-left space-y-10 reveal">
+                    <div class="space-y-4">
+                        <span class="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-black px-5 py-2 rounded-full shadow-lg shadow-purple-500/20 uppercase tracking-widest animate-pulse-slow">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Sáng tạo không giới hạn
+                        </span>
+                        <h2 class="text-5xl md:text-7xl font-black text-slate-900 leading-[1.1] tracking-tight">
+                            XANH CREATOR <br>
+                            <span class="text-shimmer">Sáng tạo cùng Xanh SM</span>
+                        </h2>
+                    </div>
+                    <p class="text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium">
+                        Tham gia cộng đồng sáng tạo nội dung lớn nhất của Xanh SM. Chia sẻ những khoảnh khắc di chuyển xanh và nhận đặc quyền hấp dẫn.
+                    </p>
+                    <a href="https://vcreator.global/xanhsm" target="_blank" class="btn-shine inline-flex items-center gap-4 bg-slate-900 text-white px-10 py-5 rounded-2xl font-bold text-lg shadow-2xl shadow-purple-900/30 hover:bg-slate-800 transition-all group">
+                        Tham gia ngay <i class="fa-solid fa-arrow-right-long group-hover:translate-x-2 transition-transform"></i>
+                    </a>
+                </div>
+                <div class="flex-1 w-full relative reveal reveal-delay-200">
+                    <div class="absolute -top-10 left-10 text-purple-400 text-4xl animate-float-slow opacity-60 z-20"><i class="fa-solid fa-camera-retro"></i></div>
+                    <div class="absolute top-1/2 -right-10 text-pink-400 text-5xl animate-float-reverse opacity-60 z-20"><i class="fa-solid fa-clapperboard"></i></div>
+                    <div class="relative w-full aspect-square max-w-[550px] mx-auto perspective-1000">
+                        <div class="absolute inset-0 bg-white rounded-[3rem] shadow-creator-card overflow-hidden border-[6px] border-white rotate-2 group cursor-pointer">
+                            <img src="https://scontent.fhan2-5.fna.fbcdn.net/v/t39.30808-6/613172808_2641459162901584_904682364726930185_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_ohc=lDRzgNO80wMQ7kNvwGAMyAb&_nc_oc=Adl4iC09CrK2cWMUs-_8_tQz4ZYxTyPI8Wl_1xOFPPbPLg_PppQMaNftQ7eV0wyUKRU&_nc_zt=23&_nc_ht=scontent.fhan2-5.fna&_nc_gid=sI8H4xyrxb4LGZ4auhl4Ug&oh=00_AfpeTI9mwLRXusn32DbGGJIu27fxmFbgCIe8eoudDvSofg&oe=6969551E" 
+                                 alt="Xanh Creator" 
+                                 class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                        </div>
+                        <div class="absolute -top-12 -right-8 bg-white p-5 rounded-3xl shadow-2xl animate-float z-20 border border-purple-50 hover:scale-110 transition-transform">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-green-500 text-white flex items-center justify-center text-xl shadow-lg"><i class="fa-solid fa-leaf"></i></div>
+                                <div><p class="text-[10px] font-bold text-slate-400 uppercase">Chiến dịch</p><p class="text-base font-black text-slate-800">Gen Green</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Download Section -->
+    <section id="download-app" class="py-24 bg-dark-section text-white relative overflow-hidden text-center md:text-left">
+        <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-xanh-primary/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 animate-pulse-slow"></div>
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center gap-16 relative z-10">
+            <div class="flex-1 reveal">
+                <span class="text-xanh-primary font-bold text-xs tracking-widest uppercase mb-4 block">Ứng dụng thông minh</span>
+                <h2 class="text-5xl md:text-6xl font-black mb-8 leading-[1.1]">TẢI APP NGAY. <br> <span class="text-xanh-primary">ĐI LÀ THÍCH.</span></h2>
+                <p class="text-slate-300 text-lg mb-10 max-w-lg leading-relaxed">Đặt xe nhanh chóng, theo dõi lộ trình thời gian thực ngay trên ứng dụng.</p>
+                
+                <div class="flex flex-wrap justify-center md:justify-start gap-5 mb-10">
+                    <a href="https://apps.apple.com/vn/app/xanh-sm-book-ev-rides/id6446425595" target="_blank" class="btn-shine bg-white text-slate-900 px-8 py-4 rounded-2xl flex items-center gap-4 hover:bg-slate-100 transition-all shadow-lg group"><i class="fa-brands fa-apple text-4xl"></i><div class="text-left font-bold">App Store</div></a>
+                    <a href="https://play.google.com/store/apps/details?id=com.gsm.customer&hl=vi&pli=1" target="_blank" class="btn-shine bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-2xl flex items-center gap-4 hover:bg-white/20 transition-all shadow-lg group"><i class="fa-brands fa-google-play text-3xl"></i><div class="text-left font-bold">Google Play</div></a>
+                </div>
+
+                <!-- MÃ QR -->
+                <div class="mt-8 flex flex-col items-center md:items-start gap-4 reveal reveal-delay-300">
+                    <div class="p-3 bg-white/10 backdrop-blur-xl rounded-[2.5rem] border border-white/20 shadow-float w-fit group hover:bg-white/20 transition-all duration-500">
+                        <div class="p-2 bg-white rounded-3xl overflow-hidden shadow-inner">
+                             <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.xanhsm.com/download" alt="QR Code" class="w-32 h-32 md:w-36 md:h-36 rounded-2xl group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                    </div>
+                    <p class="text-[10px] font-black text-xanh-primary uppercase tracking-[0.2em] ml-2 animate-pulse">Quét mã để tải ngay</p>
+                </div>
+            </div>
+            <div class="flex-1 flex justify-center relative reveal reveal-delay-200">
+                <div class="w-[340px] h-[680px] bg-slate-800 rounded-[3.5rem] p-3 shadow-2xl relative rotate-6 hover:rotate-0 transition-all duration-700 ease-out border-4 border-slate-700 overflow-hidden group">
+                    <div class="w-full h-full bg-slate-900 rounded-[2.8rem] overflow-hidden">
+                        <img src="https://scontent.fhan5-5.fna.fbcdn.net/v/t39.30808-6/608914852_2639020163145484_5711212919947311261_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=833d8c&_nc_ohc=JcPEIxoBmcMQ7kNvwEJ--px&_nc_oc=AdmFD3cPvMxBo3e1MAYEf4wrs5lFILj2erFY5BOBUKSzuIWNE2q6smy-a03p4tvy0PxcpZQe6ugVdsNW9o0P5v61&_nc_zt=23&_nc_ht=scontent.fhan5-5.fna&_nc_gid=MRR-aI4hRVK4swnrmeH1mA&oh=00_AfrU7jPhfOBcF6rlr1LolmhIhGiARljO-cEOyKBTeVITYw&oe=69654E44" 
+                             alt="Xanh SM App Interface" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                             loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer id="footer" class="bg-slate-900 text-slate-400 py-16 md:py-24 text-sm border-t border-slate-800 relative overflow-hidden reveal">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-xanh-primary/5 rounded-full blur-[100px] -mr-48 -mt-48 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+                <div class="space-y-8 flex flex-col items-center md:items-start text-center md:text-left">
+                    <a href="#about" class="inline-flex items-center gap-3 group overflow-visible transition-transform hover:scale-105 duration-300">
+                        <!-- [ĐÃ SỬA] Logo Footer: Đặt trong box trắng để hiển thị rõ ràng và đẹp mắt -->
+                        <div class="bg-white p-2 rounded-xl shadow-[0_0_15px_rgba(255,255,255,0.1)] flex items-center justify-center">
+                            <img src="https://images.seeklogo.com/logo-png/62/1/xanh-sm-logo-png_seeklogo-624393.png" 
+                                 alt="Xanh SM Logo" 
+                                 class="h-10 w-auto object-contain">
+                        </div>
+                        <span class="font-black text-2xl md:text-3xl text-white tracking-tighter group-hover:text-xanh-primary transition-colors">Xanh SM</span>
+                    </a>
+                    <div class="space-y-5 text-xs leading-relaxed opacity-80 font-medium">
+                        <p class="font-black text-white text-sm uppercase tracking-wide">CÔNG TY CỔ PHẦN DI CHUYỂN XANH VÀ THÔNG MINH GSM</p>
+                        <p class="flex items-start gap-3 group"><i class="fa-solid fa-location-dot mt-1 text-xanh-primary group-hover:scale-125 transition-transform shrink-0"></i><span>Tòa Văn phòng Symphony, đường Chu Huy Mân, Vinhomes Riverside, Long Biên, Hà Nội.</span></p>
+                        <p class="flex items-center gap-3 group"><i class="fa-solid fa-id-card text-xanh-primary group-hover:scale-125 transition-transform shrink-0"></i><span>Mã số thuế: 0110271531</span></p>
+                    </div>
+                    <div class="flex gap-5 pt-2">
+                        <a href="https://www.facebook.com/XanhSMOfficial" target="_blank" class="w-11 h-11 rounded-2xl bg-slate-800 flex items-center justify-center text-lg hover:bg-blue-600 hover:text-white transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.tiktok.com/@xanhsm.official" target="_blank" class="w-11 h-11 rounded-2xl bg-slate-800 flex items-center justify-center text-lg hover:bg-black hover:text-white transition-all"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="https://vn.linkedin.com/company/greensmartmobility" target="_blank" class="w-11 h-11 rounded-2xl bg-slate-800 flex items-center justify-center text-lg hover:bg-blue-700 hover:text-white transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="text-center md:text-left">
+                    <h4 class="text-white font-black mb-8 uppercase tracking-widest text-xs border-l-4 border-xanh-primary pl-4">Dịch vụ</h4>
+                    <ul class="space-y-4 font-semibold text-sm">
+                        <li><a href="https://www.xanhsm.com/xanhsm-car" target="_blank" class="footer-link hover:text-xanh-primary transition-colors">Xanh SM Taxi</a></li>
+                        <li><a href="https://www.xanhsm.com/xanhsm-premium" target="_blank" class="footer-link hover:text-xanh-primary transition-colors">Xanh SM Premium</a></li>
+                        <li><a href="https://www.xanhsm.com/xanhsm-bike" target="_blank" class="footer-link hover:text-xanh-primary transition-colors">Xanh SM Bike</a></li>
+                        <li><a href="https://www.xanhsm.com/xanh-express" target="_blank" class="footer-link hover:text-xanh-primary transition-colors">Xanh SM Express</a></li>
+                        <li><a href="https://www.xanhsm.com/business-transport" target="_blank" class="footer-link hover:text-xanh-primary transition-colors">Xanh Business</a></li>
+                        <li><a href="https://www.xanhsm.com/business-payment" target="_blank" class="footer-link hover:text-xanh-primary transition-colors">Thẻ Doanh Nghiệp</a></li>
+                        <li><a href="https://vcreator.global/xanhsm" target="_blank" class="footer-link hover:text-xanh-primary transition-colors">Xanh Creator</a></li>
+                    </ul>
+                </div>
+                <div class="text-center md:text-left">
+                    <h4 class="text-white font-black mb-8 uppercase tracking-widest text-xs border-l-4 border-xanh-primary pl-4">Thông tin</h4>
+                    <ul class="space-y-4 font-semibold text-sm">
+                        <li><a href="https://www.xanhsm.com/about" target="_blank" class="footer-link hover:text-xanh-primary transition-colors">Về Xanh SM</a></li>
+                        <!-- Đã cập nhật link Tầm nhìn & Sứ mệnh -->
+                        <li><a href="https://www.xanhsm.com/about" target="_blank" class="footer-link hover:text-xanh-primary transition-colors">Tầm nhìn & Sứ mệnh</a></li>
+                        <li><a href="#faq" class="footer-link hover:text-xanh-primary transition-colors">Câu hỏi thường gặp</a></li>
+                        <li><a href="https://www.xanhsm.com/la-EN/terms-policies/privacy-notice" target="_blank" class="footer-link hover:text-xanh-primary transition-colors">Chính sách bảo mật</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-8 flex flex-col items-center md:items-start text-center md:text-left">
+                    <h4 class="text-white font-black mb-2 uppercase tracking-widest text-xs border-l-4 border-xanh-primary pl-4">Kết nối</h4>
+                    <div class="space-y-6 w-full">
+                        <div class="group bg-slate-800/50 p-5 rounded-[2rem] border border-slate-700/50 hover:border-xanh-primary transition-all cursor-pointer footer-hotline-trigger">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-xanh-primary text-white flex items-center justify-center text-xl shadow-lg shadow-xanh-primary/20 group-hover:scale-110 transition-transform"><i class="fa-solid fa-headset"></i></div>
+                                <div><p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest leading-none mb-1">Tổng đài 24/7</p><p class="text-2xl font-black text-white leading-none">1900 2088</p></div>
+                            </div>
+                        </div>
+                        <div onclick="openEmailModal()" class="flex items-center gap-4 p-5 rounded-[2rem] border border-transparent hover:bg-slate-800/50 hover:border-slate-700 transition-all cursor-pointer group">
+                            <div class="w-12 h-12 rounded-2xl bg-slate-800 flex items-center justify-center text-xl text-xanh-primary group-hover:bg-xanh-primary group-hover:text-white transition-all"><i class="fa-solid fa-envelope"></i></div>
+                            <div><p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest leading-none mb-1">Email hỗ trợ</p><p class="text-sm font-bold text-white leading-none">cskh@xanhsm.com</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-16 pt-8 border-t border-slate-800 text-[10px] font-bold text-center text-slate-500 uppercase tracking-widest">
+                © 2026 GSM Green Smart Mobility. Thành viên của tập đoàn Vingroup.
+            </div>
+        </div>
+    </footer>
+
+    <!-- EMAIL MODAL POP-UP -->
+    <div id="email-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden opacity-0 transition-all duration-300">
+        <div class="bg-white rounded-[2.5rem] p-8 max-w-lg w-full shadow-2xl transform scale-95 transition-all duration-300" id="email-modal-content">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h3 class="text-2xl font-black text-slate-900 tracking-tight">Gửi Email Hỗ Trợ</h3>
+                </div>
+                <button onclick="closeEmailModal()" class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-red-50 hover:text-red-500 transition-colors"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="email-support-form" class="space-y-5" onsubmit="handleEmailSubmit(event)">
+                <input required type="text" placeholder="Họ và tên" class="w-full bg-slate-50 border border-slate-100 rounded-2xl px-5 py-4 text-sm outline-none focus:border-xanh-primary transition-all">
+                <input required type="email" placeholder="Email của bạn" class="w-full bg-slate-50 border border-slate-100 rounded-2xl px-5 py-4 text-sm outline-none focus:border-xanh-primary transition-all">
+                <textarea required rows="4" placeholder="Nhập nội dung cần hỗ trợ..." class="w-full bg-slate-50 border border-slate-100 rounded-2xl px-5 py-4 text-sm outline-none focus:border-xanh-primary transition-all resize-none"></textarea>
+                <button type="submit" id="email-send-btn" class="btn-shine w-full bg-slate-900 text-white font-black py-5 rounded-2xl hover:bg-slate-800 shadow-xl transition-all">Gửi Yêu Cầu</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div id="custom-modal" class="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden opacity-0 transition-all duration-300">
+        <div class="bg-white rounded-[2.5rem] p-8 max-w-sm w-full shadow-2xl transform scale-90" id="modal-content">
+            <div class="w-20 h-20 bg-xanh-light rounded-3xl flex items-center justify-center text-xanh-primary text-4xl mb-6 mx-auto"><i class="fa-solid fa-circle-check" id="modal-icon"></i></div>
+            <h3 class="text-2xl font-black text-slate-900 text-center mb-2" id="modal-title">Thông báo</h3>
+            <p class="text-slate-500 text-center leading-relaxed mb-8 font-medium" id="modal-message"></p>
+            <button onclick="closeModal()" class="w-full bg-slate-900 text-white font-bold py-4 rounded-2xl hover:bg-slate-800 transition-all">Đóng</button>
+        </div>
+    </div>
+
+    <!-- Copy Toast -->
+    <div id="copy-toast" class="fixed top-24 left-1/2 -translate-x-1/2 bg-slate-800 text-white px-6 py-3 rounded-full shadow-2xl z-[60] flex items-center gap-3 transition-all duration-300 opacity-0 -translate-y-10 pointer-events-none">
+        <i class="fa-solid fa-check-circle text-xanh-primary"></i>
+        <span class="font-bold text-sm">Đã sao chép Hotline: 1900 2088</span>
+    </div>
+
+    <script>
+        function openEmailModal() {
+            const modal = document.getElementById('email-modal');
+            const content = document.getElementById('email-modal-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => { modal.classList.add('opacity-100'); content.classList.replace('scale-95', 'scale-100'); }, 10);
+        }
+
+        function closeEmailModal() {
+            const modal = document.getElementById('email-modal');
+            const content = document.getElementById('email-modal-content');
+            modal.classList.remove('opacity-100');
+            content.classList.replace('scale-100', 'scale-95');
+            setTimeout(() => { modal.classList.add('hidden'); }, 300);
+        }
+
+        async function handleEmailSubmit(event) {
+            event.preventDefault();
+            const btn = document.getElementById('email-send-btn');
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Đang gửi...';
+            btn.disabled = true;
+            await new Promise(r => setTimeout(r, 2000));
+            btn.innerHTML = 'Gửi Yêu Cầu';
+            btn.disabled = false;
+            closeEmailModal();
+            showNotification("Gửi thành công!", "Yêu cầu của bạn đã được gửi đi.");
+        }
+
+        function showNotification(title, message, iconClass = 'fa-circle-check') {
+            const modal = document.getElementById('custom-modal');
+            const modalContent = document.getElementById('modal-content');
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-message').innerText = message;
+            modal.classList.remove('hidden');
+            setTimeout(() => { modal.classList.add('opacity-100'); modalContent.classList.replace('scale-90', 'scale-100'); }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            const modalContent = document.getElementById('modal-content');
+            modal.classList.remove('opacity-100');
+            modalContent.classList.replace('scale-100', 'scale-90');
+            setTimeout(() => { modal.classList.add('hidden'); }, 300);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+            if(!menu.classList.contains('hidden')) menu.classList.add('flex');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const hotlineNumber = "1900 2088";
+            const toast = document.getElementById('copy-toast');
+            const handleHotlineAction = (e) => {
+                if (window.innerWidth >= 1024) {
+                    e.preventDefault();
+                    const textArea = document.createElement("textarea");
+                    textArea.value = hotlineNumber;
+                    textArea.style.position = "fixed"; textArea.style.left = "-9999px";
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    try { if (document.execCommand('copy')) { toast.classList.remove('opacity-0', '-translate-y-10'); setTimeout(() => toast.classList.add('opacity-0', '-translate-y-10'), 3000); } } catch (err) {}
+                    document.body.removeChild(textArea);
+                }
+            };
+
+            const headerHotline = document.getElementById('header-hotline-btn');
+            if (headerHotline) headerHotline.addEventListener('click', handleHotlineAction);
+
+            document.querySelectorAll('.footer-hotline-trigger').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    if (window.innerWidth >= 1024) handleHotlineAction(e);
+                    else window.location.href = `tel:${hotlineNumber.replace(/\s/g, '')}`;
+                });
+            });
+
+            // Reveal animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => entry.isIntersecting && entry.target.classList.add('active'));
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Counter Logic
+            const statsSection = document.getElementById('partners');
+            let counted = false;
+            const countObserver = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting && !counted) {
+                    document.querySelectorAll('.counter').forEach(counter => {
+                        const target = +counter.getAttribute('data-target');
+                        let current = 0;
+                        const timer = setInterval(() => {
+                            current += 1; counter.innerText = current;
+                            if (current >= target) { clearInterval(timer); counter.innerText = target; }
+                        }, 10);
+                    });
+                    counted = true;
+                }
+            }, { threshold: 0.5 });
+            if(statsSection) countObserver.observe(statsSection);
+
+            // Google Map Logic
+            const pickupInput = document.getElementById('pickup-input');
+            const dropoffInput = document.getElementById('dropoff-input');
+            const mapFrame = document.getElementById('google-map-frame');
+            const mapLoader = document.getElementById('map-loading');
+            const resetBtn = document.getElementById('reset-map-btn');
+            const bookingBtn = document.getElementById('booking-btn');
+
+            if(mapFrame) {
+                mapFrame.addEventListener('load', () => mapLoader.classList.add('opacity-0', 'pointer-events-none'));
+            }
+
+            function updateMap() {
+                const pickup = pickupInput.value.trim();
+                const dropoff = dropoffInput.value.trim();
+                if (!pickup && !dropoff) return;
+                mapLoader.classList.remove('opacity-0', 'pointer-events-none');
+                let src = (pickup && dropoff) 
+                    ? `https://maps.google.com/maps?saddr=${encodeURIComponent(pickup)}&daddr=${encodeURIComponent(dropoff)}&hl=vi&output=embed`
+                    : `https://maps.google.com/maps?q=${encodeURIComponent(pickup || dropoff)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+                mapFrame.src = src;
+            }
+
+            if(pickupInput) pickupInput.addEventListener('change', updateMap);
+            if(dropoffInput) dropoffInput.addEventListener('change', updateMap);
+            if(resetBtn) resetBtn.addEventListener('click', () => { pickupInput.value = "Hà Nội"; dropoffInput.value = ""; updateMap(); });
+            if(bookingBtn) bookingBtn.addEventListener('click', () => {
+                if (!pickupInput.value) showNotification("Thông báo", "Vui lòng nhập điểm đón!", "fa-circle-exclamation");
+                else showNotification("Thành công", `Đã tìm thấy tài xế Xanh SM gần nhất! Dự kiến đón bạn sau 3 phút.`);
+            });
+        });
+
+        function switchServiceTab(tab) {
+            const btnConsumer = document.getElementById('btn-consumer');
+            const btnBusiness = document.getElementById('btn-business');
+            const bg = document.getElementById('tab-bg');
+            const contentConsumer = document.getElementById('tab-consumer-content');
+            const contentBusiness = document.getElementById('tab-business-content');
+
+            if (tab === 'consumer') {
+                btnConsumer.classList.replace('text-slate-500', 'text-white');
+                btnBusiness.classList.replace('text-white', 'text-slate-500');
+                bg.style.transform = 'translateX(0)';
+                contentBusiness.classList.add('hidden', 'opacity-0');
+                setTimeout(() => { contentConsumer.classList.remove('hidden'); setTimeout(() => { contentConsumer.classList.remove('opacity-0'); }, 50); }, 300);
+            } else {
+                btnBusiness.classList.replace('text-slate-500', 'text-white');
+                btnConsumer.classList.replace('text-white', 'text-slate-500');
+                bg.style.transform = 'translateX(100%)';
+                contentConsumer.classList.add('opacity-0');
+                setTimeout(() => { contentConsumer.classList.add('hidden'); contentBusiness.classList.remove('hidden'); contentBusiness.classList.add('grid'); setTimeout(() => { contentBusiness.classList.remove('opacity-0'); }, 50); }, 300);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Logic Đóng Modal khi click ra ngoài ---
+            window.addEventListener('click', (e) => {
+                const emailModal = document.getElementById('email-modal');
+                const customModal = document.getElementById('custom-modal');
+                
+                // Nếu click vào vùng nền (overlay) của Email Modal
+                if (e.target === emailModal && !emailModal.classList.contains('hidden')) {
+                    closeEmailModal();
+                }
+                
+                // Nếu click vào vùng nền (overlay) của Alert Modal
+                if (e.target === customModal && !customModal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+
+            const hotlineNumber = "1900 2088";
+            const toast = document.getElementById('copy-toast');
+            
+            const handleHotlineAction = (e) => {
+                if (window.innerWidth >= 1024) {
+                    e.preventDefault();
+                    const textArea = document.createElement("textarea");
+                    textArea.value = hotlineNumber;
+                    textArea.style.position = "fixed"; textArea.style.left = "-9999px";
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    try { if (document.execCommand('copy')) { toast.classList.remove('opacity-0', '-translate-y-10'); setTimeout(() => toast.classList.add('opacity-0', '-translate-y-10'), 3000); } } catch (err) {}
+                    document.body.removeChild(textArea);
+                }
+            };
+
+            const headerHotline = document.getElementById('header-hotline-btn');
+            if (headerHotline) headerHotline.addEventListener('click', handleHotlineAction);
+
+            document.querySelectorAll('.footer-hotline-trigger').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    if (window.innerWidth >= 1024) handleHotlineAction(e);
+                    else window.location.href = `tel:${hotlineNumber.replace(/\s/g, '')}`;
+                });
+            });
+
+            // Reveal animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => entry.isIntersecting && entry.target.classList.add('active'));
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Booking Radar & Animation Logic
+            const pickupInput = document.getElementById('pickup-input');
+            const dropoffInput = document.getElementById('dropoff-input');
+            const mapFrame = document.getElementById('google-map-frame');
+            const mapLoader = document.getElementById('map-loading');
+            const resetBtn = document.getElementById('reset-map-btn');
+            const bookingBtn = document.getElementById('booking-btn');
+            const bookingOverlay = document.getElementById('booking-animation-overlay');
+            const bookingStatus = document.getElementById('booking-status-text');
+            const driverCard = document.getElementById('driver-found-card');
+            const radarSearch = document.getElementById('radar-search');
+
+            mapFrame.addEventListener('load', () => mapLoader.classList.add('opacity-0', 'pointer-events-none'));
+
+            function updateMap() {
+                const pickup = pickupInput.value.trim();
+                const dropoff = dropoffInput.value.trim();
+                if (!pickup && !dropoff) return;
+                mapLoader.classList.remove('opacity-0', 'pointer-events-none');
+                let src = (pickup && dropoff) 
+                    ? `https://maps.google.com/maps?saddr=${encodeURIComponent(pickup)}&daddr=${encodeURIComponent(dropoff)}&hl=vi&output=embed`
+                    : `https://maps.google.com/maps?q=${encodeURIComponent(pickup || dropoff)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+                mapFrame.src = src;
+            }
+
+            if(pickupInput) pickupInput.addEventListener('change', updateMap);
+            if(dropoffInput) dropoffInput.addEventListener('change', updateMap);
+            if(resetBtn) resetBtn.addEventListener('click', () => { pickupInput.value = "Hà Nội"; dropoffInput.value = ""; updateMap(); });
+            
+            if(bookingBtn) {
+                bookingBtn.addEventListener('click', async () => {
+                    if (!pickupInput.value) {
+                        showNotification("Thông báo", "Vui lòng nhập điểm đón!", "fa-circle-exclamation");
+                        return;
+                    }
+
+                    // Start App-like animation
+                    bookingOverlay.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-10');
+                    bookingOverlay.classList.add('opacity-100');
+                    
+                    // Step 1: Searching (Radar)
+                    await new Promise(r => setTimeout(r, 2500));
+                    
+                    // Step 2: Driver Found
+                    radarSearch.classList.add('hidden');
+                    driverCard.classList.remove('hidden');
+                    bookingStatus.querySelector('h3').innerText = "Đã tìm thấy tài xế!";
+                    bookingStatus.querySelector('p').innerText = "Tài xế đang di chuyển tới bạn";
+                    
+                    await new Promise(r => setTimeout(r, 2000));
+
+                    // Step 3: Final Notification and Reset
+                    bookingOverlay.classList.add('opacity-0', 'pointer-events-none', 'translate-y-10');
+                    bookingOverlay.classList.remove('opacity-100');
+                    
+                    setTimeout(() => {
+                        radarSearch.classList.remove('hidden');
+                        driverCard.classList.add('hidden');
+                        bookingStatus.querySelector('h3').innerText = "Đang tìm tài xế...";
+                        bookingStatus.querySelector('p').innerText = "Vui lòng chờ trong giây lát";
+                    }, 500);
+
+                    showNotification("Thành công", `Tài xế Nguyễn Văn Xanh (29A-888.88) đang tới điểm đón ${pickupInput.value}!`);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
